@@ -411,7 +411,8 @@
           }
         });
       }
-      /////////////////////////////////////////////////////////////////////////////////////////
+
+      //📌 Here we display chosen mode, score and determine food position
       function foodPosition() {
         let score = snake.length - 3;
         switch (level) {
@@ -443,19 +444,21 @@
             }
             break;
         }
+
+        // Here we get the space that is not occupied by the snake and spawn
         let freeSpace = gameArea.filter((cell) => {
           return !snake.some(
             (segment) => segment.x === cell.x && segment.y === cell.y
           );
         });
-
         let spawn = Math.floor(Math.random() * freeSpace.length);
         return freeSpace[spawn];
       }
 
+      //📌 Here we end the game and display score
       function gameOver() {
-        clearInterval(gameInterval);
         // We need that so that our intervals don't stack
+        clearInterval(gameInterval);
 
         let score = snake.length - 3;
         if (settings.language == "en") {
@@ -468,6 +471,7 @@
         gameActive = false;
       }
 
+      //📌 Here we check for collisions with the borders and snake itself
       function checkCollision(head) {
         if (head.x >= columns || head.x < 0 || head.y >= rows || head.y < 0) {
           return true;

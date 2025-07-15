@@ -1,3 +1,4 @@
+//📌 Simple function for language select, doesn't contain all translations
 function applyLanguage() {
   // Nav language
   if (settings.language == "en") {

@@ -1,9 +1,13 @@
+// Settings variables
 let settings;
 let languageState = document.getElementById("settingsLanguage");
 let themeState = document.getElementById("colourTheme");
+
+// About page, default first tab, chosen tab, we put this here and call function aboutChoice() onload, because if added to about.js it won't make tab contents show
 let currentTab = "1";
 let aboutElement = document.querySelector(`.sideButton[page="${currentTab}"]`);
 
+//📌 Getting saved setting from localStorage, if no - set default English and dark
 window.onload = function () {
   if (localStorage.getItem("storageSettings") !== null) {
     settings = JSON.parse(localStorage.getItem("storageSettings"));
@@ -12,12 +16,12 @@ window.onload = function () {
     let JSONstring = JSON.stringify(settings);
     localStorage.setItem("storageSettings", JSONstring);
   }
+
   if (settings.language == "en") {
     languageState.classList.add("english");
   } else if (settings.language == "pl") {
     languageState.classList.add("polish");
   }
-
   applyLanguage();
 
   if (window.location.pathname.endsWith("about.php")) {
@@ -33,6 +37,7 @@ window.onload = function () {
   themeChange(settings.theme);
 };
 
+//📌 When the chosen language is different than the current language of the page we save the chosen language in localStorage and apply the language to our page
 function languageChange(languageChange) {
   if (languageChange == "en" && settings.language == "pl") {
     settings.language = "en";
@@ -59,6 +64,7 @@ function languageChange(languageChange) {
   }
 }
 
+//📌 When the chosen theme is different than the current theme of the page we save the chosen theme in localStorage and replace logos, remove opposite theme CSS and apply chosen theme CSS
 function themeChange(chosenTheme) {
   if (chosenTheme == "dark" && settings.theme == "light") {
     settings.theme = "dark";
@@ -84,7 +90,6 @@ function themeChange(chosenTheme) {
       .forEach((del) => del.remove());
 
     const darkStyles = [
-      "../style/dark/root.css",
       "../style/dark/header&nav.css",
       "../style/dark/footer.css",
       "../style/dark/about.css",
@@ -108,7 +113,6 @@ function themeChange(chosenTheme) {
       .forEach((del) => del.remove());
 
     const lightStyles = [
-      "../style/light/root.css",
       "../style/light/header&nav.css",
       "../style/light/footer.css",
       "../style/light/about.css",

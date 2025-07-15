@@ -1,3 +1,4 @@
+// Preventing page reload
 document
   .getElementById("todoForm")
   .addEventListener("submit", function (event) {
@@ -6,11 +7,13 @@ document
     addTask(task);
   });
 
+// Settings variables
 let tasks = [];
 let JSONstring;
 let editingTask = null;
 
 load();
+// When tasks are stored we display them
 function load() {
   if (localStorage.getItem("storageTasks") !== null) {
     tasks = JSON.parse(localStorage.getItem("storageTasks"));
@@ -18,6 +21,7 @@ function load() {
   }
 }
 
+//📌 If the task input is empty we add a class for CSS .If editing a task we assign input to the chosen index, set our tasks to localStorage, go to the default, and display tasks. If adding a task we push a new element, set our tasks to localStorage, and display tasks.
 function addTask(e) {
   if (e === "") {
     document.getElementById("todoLabel").classList.add("todoLabel");
@@ -28,7 +32,6 @@ function addTask(e) {
     tasks[editingTask].e = document.getElementById("todoInput").value;
     JSONstring = JSON.stringify(tasks);
     localStorage.setItem("storageTasks", JSONstring);
-    editingTask = null;
     document.getElementById("submitBtn").innerText = "Add a task";
     displayTasks();
   } else {
@@ -38,6 +41,8 @@ function addTask(e) {
     displayTasks();
   }
 }
+
+// Removing chosen task, setting localStorage, and displaying tasks
 function removeTask(e) {
   tasks.splice(e, 1);
   JSONstring = JSON.stringify(tasks);
@@ -45,6 +50,7 @@ function removeTask(e) {
   displayTasks();
 }
 
+//📌 The sole reason for the parameter is to prevent console log error when loading page - nothing more than that. Clearing input box and displaying uncompleted and completed tasks.
 function displayTasks(a) {
   document.getElementById("tasks").innerHTML = "";
   tasks.forEach((element, index) => {
@@ -75,17 +81,22 @@ function displayTasks(a) {
       document.getElementById("tasks").appendChild(li);
     }
   });
+  editingTask = null;
   todoInput.value = "";
   if (a != "load") {
     applyLanguage();
   }
 }
+
+// Changing state of tasks, saving them to localStorage, and displaying them
 function taskComplete(e) {
   tasks[e].state = !tasks[e].state;
   JSONstring = JSON.stringify(tasks);
   localStorage.setItem("storageTasks", JSONstring);
   displayTasks();
 }
+
+// Updating submit button text based on the selected language when editing, and filling input with the task being edited
 function editTask(e) {
   if (settings.language == "en") {
     document.getElementById("submitBtn").innerText = "Submit";

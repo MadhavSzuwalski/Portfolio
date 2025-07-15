@@ -1,3 +1,4 @@
+//📌 Simple function for displaying text
 function aboutChoice(e, element) {
   let contextTitle = document.getElementById("aboutTitle");
   let contextContent = document.getElementById("aboutTextContent");
