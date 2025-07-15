@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../style/layout/footer.css" />
 
   <script src="about.js" defer></script>
-  <link rel="icon" type="image/png" href="Resources/logoDark.png">
+  <link rel="icon" type="image/png" href="../Resources/logoDark.png">
 </head>
 
 <body>
