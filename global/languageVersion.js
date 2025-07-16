@@ -78,7 +78,9 @@ function applyLanguage() {
   // Snake language, more in snake.php
   if (
     settings.language == "en" &&
-    window.location.pathname.endsWith("snake.php")
+    ["snake.php", "snake/"].some((suffix) =>
+      window.location.pathname.endsWith(suffix)
+    )
   ) {
     document.getElementById("infoBox").innerText = "Snake game";
     document.querySelector(".easy").innerText = "Easy";
@@ -86,7 +88,9 @@ function applyLanguage() {
     document.querySelector(".hard").innerText = "Hard";
   } else if (
     settings.language == "pl" &&
-    window.location.pathname.endsWith("snake.php")
+    ["snake.php", "snake/"].some((suffix) =>
+      window.location.pathname.endsWith(suffix)
+    )
   ) {
     document.getElementById("infoBox").innerText = "Gra wąż";
     document.querySelector(".easy").innerText = "Łatwy";
@@ -97,7 +101,9 @@ function applyLanguage() {
   // To-Do language
   if (
     settings.language == "en" &&
-    window.location.pathname.endsWith("todoList.php")
+    ["todoList.php", "todoList/"].some((suffix) =>
+      window.location.pathname.endsWith(suffix)
+    )
   ) {
     document.querySelector(".todoList > h1").innerText = "To-Do List";
     document.getElementById("todoLabel").innerText = "Enter a task";
@@ -114,7 +120,9 @@ function applyLanguage() {
     });
   } else if (
     settings.language == "pl" &&
-    window.location.pathname.endsWith("todoList.php")
+    ["todoList.php", "todoList/"].some((suffix) =>
+      window.location.pathname.endsWith(suffix)
+    )
   ) {
     document.querySelector(".todoList > h1").innerText = "Lista zadań";
     document.getElementById("todoLabel").innerText = "Wprowadź zadanie";
@@ -134,7 +142,9 @@ function applyLanguage() {
   // About me buttons language, more in about.js
   if (
     settings.language == "en" &&
-    window.location.pathname.endsWith("about.php")
+    ["about.php", "about/"].some((suffix) =>
+      window.location.pathname.endsWith(suffix)
+    )
   ) {
     document.querySelector(".sideButton:nth-of-type(1)").innerText = "About me";
     document.querySelector(".sideButton:nth-of-type(2)").innerText =
@@ -145,8 +155,10 @@ function applyLanguage() {
       "Competencies";
     document.querySelector(".sideButton:nth-of-type(5)").innerText = "Hobby";
   } else if (
-    settings.language == "pl" &&
-    window.location.pathname.endsWith("about.php")
+    settings.language === "pl" &&
+    ["about.php", "about/"].some((suffix) =>
+      window.location.pathname.endsWith(suffix)
+    )
   ) {
     document.querySelector(".sideButton:nth-of-type(1)").innerText = "O mnie";
     document.querySelector(".sideButton:nth-of-type(2)").innerText = "Edukacja";

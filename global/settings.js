@@ -24,7 +24,11 @@ window.onload = function () {
   }
   applyLanguage();
 
-  if (window.location.pathname.endsWith("about.php")) {
+  if (
+    ["about.php", "about/"].some((suffix) =>
+      window.location.pathname.endsWith(suffix)
+    )
+  ) {
     aboutChoice("1", aboutElement);
   }
 
@@ -47,7 +51,11 @@ function languageChange(languageChange) {
     languageState.classList.add("english");
     applyLanguage();
     aboutElement = document.querySelector(`.sideButton[page="${currentTab}"]`);
-    if (window.location.pathname.endsWith("about.php")) {
+    if (
+      ["about.php", "about/"].some((suffix) =>
+        window.location.pathname.endsWith(suffix)
+      )
+    ) {
       aboutChoice(currentTab, aboutElement);
     }
   } else if (languageChange == "pl" && settings.language == "en") {
@@ -58,7 +66,11 @@ function languageChange(languageChange) {
     languageState.classList.add("polish");
     applyLanguage();
     aboutElement = document.querySelector(`.sideButton[page="${currentTab}"]`);
-    if (window.location.pathname.endsWith("about.php")) {
+    if (
+      ["about.php", "about/"].some((suffix) =>
+        window.location.pathname.endsWith(suffix)
+      )
+    ) {
       aboutChoice(currentTab, aboutElement);
     }
   }
