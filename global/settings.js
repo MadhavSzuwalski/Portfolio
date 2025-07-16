@@ -25,7 +25,7 @@ window.onload = function () {
   applyLanguage();
 
   if (
-    ["about.php", "about/"].some((suffix) =>
+    ["about.php", "about"].some((suffix) =>
       window.location.pathname.endsWith(suffix)
     )
   ) {
@@ -52,7 +52,7 @@ function languageChange(languageChange) {
     applyLanguage();
     aboutElement = document.querySelector(`.sideButton[page="${currentTab}"]`);
     if (
-      ["about.php", "about/"].some((suffix) =>
+      ["about.php", "about"].some((suffix) =>
         window.location.pathname.endsWith(suffix)
       )
     ) {
@@ -67,7 +67,7 @@ function languageChange(languageChange) {
     applyLanguage();
     aboutElement = document.querySelector(`.sideButton[page="${currentTab}"]`);
     if (
-      ["about.php", "about/"].some((suffix) =>
+      ["about.php", "about"].some((suffix) =>
         window.location.pathname.endsWith(suffix)
       )
     ) {

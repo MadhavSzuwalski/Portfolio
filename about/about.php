@@ -5,13 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio</title>
+  <!--📌 No need to remove ../ as it can't leave public_html but is useful when on localhost -->
   <link rel="stylesheet" href="../style/layout/root.css" />
   <link rel="stylesheet" href="../style/layout/header&nav.css" />
   <link rel="stylesheet" href="../style/layout/about.css" />
   <link rel="stylesheet" href="../style/layout/footer.css" />
-
-  <script src="about.js" defer></script>
   <link rel="icon" type="image/png" href="../Resources/logoDark.png">
+
+  <!--📌 For local use
+  <script src="about.js" defer></script> 
+  -->
+  <script src="about/about.js" defer></script>
 </head>
 
 <body>

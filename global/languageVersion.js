@@ -78,7 +78,7 @@ function applyLanguage() {
   // Snake language, more in snake.php
   if (
     settings.language == "en" &&
-    ["snake.php", "snake/"].some((suffix) =>
+    ["snake.php", "snake"].some((suffix) =>
       window.location.pathname.endsWith(suffix)
     )
   ) {
@@ -88,7 +88,7 @@ function applyLanguage() {
     document.querySelector(".hard").innerText = "Hard";
   } else if (
     settings.language == "pl" &&
-    ["snake.php", "snake/"].some((suffix) =>
+    ["snake.php", "snake"].some((suffix) =>
       window.location.pathname.endsWith(suffix)
     )
   ) {
@@ -101,7 +101,7 @@ function applyLanguage() {
   // To-Do language
   if (
     settings.language == "en" &&
-    ["todoList.php", "todoList/"].some((suffix) =>
+    ["todoList.php", "todoList"].some((suffix) =>
       window.location.pathname.endsWith(suffix)
     )
   ) {
@@ -120,7 +120,7 @@ function applyLanguage() {
     });
   } else if (
     settings.language == "pl" &&
-    ["todoList.php", "todoList/"].some((suffix) =>
+    ["todoList.php", "todoList"].some((suffix) =>
       window.location.pathname.endsWith(suffix)
     )
   ) {
@@ -142,7 +142,7 @@ function applyLanguage() {
   // About me buttons language, more in about.js
   if (
     settings.language == "en" &&
-    ["about.php", "about/"].some((suffix) =>
+    ["about.php", "about"].some((suffix) =>
       window.location.pathname.endsWith(suffix)
     )
   ) {
@@ -156,7 +156,7 @@ function applyLanguage() {
     document.querySelector(".sideButton:nth-of-type(5)").innerText = "Hobby";
   } else if (
     settings.language === "pl" &&
-    ["about.php", "about/"].some((suffix) =>
+    ["about.php", "about"].some((suffix) =>
       window.location.pathname.endsWith(suffix)
     )
   ) {
