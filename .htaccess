@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /
+RewriteRule ^snake/?$ snake/snake.php [L]
+RewriteRule ^snake/snake\.php$ /snake/ [R=301,L]
+
+RewriteRule ^todoList/?$ todoList/todoList.php [L]
+RewriteRule ^todoList/todoList\.php$ /todoList/ [R=301,L]
+
+RewriteRule ^about/?$ about/about.php [L]
+RewriteRule ^about/about\.php$ /about/ [R=301,L]
