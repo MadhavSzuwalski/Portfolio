@@ -1,6 +1,12 @@
 body {
   background-color: var(--bcg-col);
 }
+body::-webkit-scrollbar-track {
+  background: var(--color7);
+}
+body::-webkit-scrollbar-thumb {
+  background: var(--color5);
+}
 header,
 nav {
   background-color: black;

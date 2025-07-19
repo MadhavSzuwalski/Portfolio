@@ -1,6 +1,12 @@
 body {
   background-color: var(--bcg-col-light);
 }
+body::-webkit-scrollbar-track {
+  background: var(--color5);
+}
+body::-webkit-scrollbar-thumb {
+  background: var(--color2);
+}
 #top {
   background-color: white;
   box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 5px 2px;
