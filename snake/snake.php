@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../style/layout/header&nav.css" />
   <link rel="stylesheet" href="../style/layout/snake.css" />
   <link rel="stylesheet" href="../style/layout/footer.css" />
-  <link rel="icon" type="image/png" href="../Resources/logoDark.png">
+  <link rel="icon" type="image/png" href="../Resources/icon.png">
 
 </head>
 
