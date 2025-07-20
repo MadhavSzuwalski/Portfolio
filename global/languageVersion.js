@@ -107,8 +107,8 @@ function applyLanguage() {
   ) {
     document.querySelector(".todoList > h1").innerText = "To-Do List";
     document.getElementById("todoLabel").innerText = "Enter a task";
-    if (document.getElementById("submitBtn").innerText == "Edytuj") {
-      document.getElementById("submitBtn").innerText = "Edit";
+    if (document.getElementById("submitBtn").innerText == "Zatwierdź") {
+      document.getElementById("submitBtn").innerText = "Submit";
     } else {
       document.getElementById("submitBtn").innerText = "Add a task";
     }
@@ -126,8 +126,8 @@ function applyLanguage() {
   ) {
     document.querySelector(".todoList > h1").innerText = "Lista zadań";
     document.getElementById("todoLabel").innerText = "Wprowadź zadanie";
-    if (document.getElementById("submitBtn").innerText == "Edit") {
-      document.getElementById("submitBtn").innerText = "Edytuj";
+    if (document.getElementById("submitBtn").innerText == "Submit") {
+      document.getElementById("submitBtn").innerText = "Zatwierdź";
     } else {
       document.getElementById("submitBtn").innerText = "Dodaj zadanie";
     }

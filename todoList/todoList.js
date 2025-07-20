@@ -21,7 +21,7 @@ function load() {
   }
 }
 
-//📌 If the task input is empty we add a class for CSS .If editing a task we assign input to the chosen index, set our tasks to localStorage, go to the default, and display tasks. If adding a task we push a new element, set our tasks to localStorage, and display tasks.
+//📌 If the task input is empty we add a class for CSS. If editing a task we assign input to the chosen index, set our tasks to localStorage, go to the default, and display tasks. If adding a task we push a new element, set our tasks to localStorage, and display tasks.
 function addTask(e) {
   if (e === "") {
     document.getElementById("todoLabel").classList.add("todoLabel");
